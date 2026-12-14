@@ -1,0 +1,22 @@
+# Core scientific & audio processing
+numpy>=1.26,<3.0
+pandas>=2.1
+scipy>=1.11
+librosa>=0.10.2
+soundfile>=0.12.1
+
+# Machine learning & Deep learning
+scikit-learn>=1.4
+torch>=2.2
+torchaudio>=2.2
+
+# Visualization & Notebooks
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0
+
+# Web App Demo
+streamlit>=1.35
+
+# Testing
+pytest>=8.0
