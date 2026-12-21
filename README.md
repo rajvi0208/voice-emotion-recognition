@@ -1,6 +1,7 @@
 # Voice Emotion Recognition (Speech Emotion Recognition - SER)
 
 [![Open Phase 1 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rajvi0208/voice-emotion-recognition/blob/main/notebooks/01_eda_colab.ipynb)
+[![Open Phase 2 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rajvi0208/voice-emotion-recognition/blob/main/notebooks/02_baseline_colab.ipynb)
 
 A deep learning system that analyzes speech audio files and classifies the speaker's emotion (e.g., **happy**, **sad**, **angry**, **neutral**, **fearful**, **disgust**, **surprised**) using audio signal processing and neural networks.
 
@@ -41,11 +42,15 @@ voice_emotion_recognition/
 │   └── IMPLEMENTATION_PLAN.md
 ├── models/              # Saved model weights & label encoders - gitignored
 ├── notebooks/
-│   └── 01_eda_colab.ipynb  # Phase 1: Kaggle download, metadata, EDA (Colab/Kaggle ready)
+│   ├── 01_eda_colab.ipynb      # Phase 1: Kaggle download, metadata, EDA (Colab/Kaggle ready)
+│   └── 02_baseline_colab.ipynb # Phase 2: Audio preprocessing & classical ML baseline
 ├── src/
-│   └── dataset.py       # RAVDESS filename parser, metadata builder, speaker splits
+│   ├── dataset.py              # RAVDESS filename parser, metadata builder, speaker splits
+│   ├── preprocess.py           # Resampling, silence trim, MFCC & Mel-spectrogram extraction
+│   └── baseline.py             # Logistic Regression, RBF SVM, and Random Forest benchmarks
 └── tests/
-    └── test_dataset.py  # Unit tests for metadata parsing & speaker split integrity
+    ├── test_dataset.py         # Unit tests for metadata parsing & speaker split integrity
+    └── test_preprocess.py      # Unit tests for waveform length normalization & scaling
 ```
 
 ## Quick Start
