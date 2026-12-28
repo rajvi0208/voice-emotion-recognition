@@ -33,10 +33,10 @@ Random train/test splits leak speaker identity (same voice appearing in both spl
 - [x] Plot confusion matrix and per-class F1 on held-out test speakers (`notebooks/02_baseline_colab.ipynb`)
 
 ### Phase 3: Deep Learning (CNN / CRNN)
-- [ ] Build PyTorch Dataset with training-only augmentations (noise, time shift, SpecAugment)
-- [ ] Implement CNN + BiLSTM (CRNN) classifier on log-Mel-spectrograms
-- [ ] Train on Colab T4 GPU with early stopping, LR scheduling, and checkpointing
-- [ ] Compare test Macro-F1 against the Phase 2 baseline
+- [x] Build PyTorch Dataset with training-only augmentations (noise, time shift, gain, SpecAugment) (`src/augment.py`, `src/train.py`)
+- [x] Implement CNN + BiLSTM + temporal attention classifier on log-Mel-spectrograms (`src/models/crnn.py`)
+- [x] Add Colab training notebook with early stopping, LR scheduling, and checkpointing (`notebooks/03_crnn_colab.ipynb`)
+- [ ] Run Phase 3 on Colab T4 GPU and compare test Macro-F1 against the Phase 2 baseline
 
 ### Phase 4: Error Analysis, Tests & Transfer Learning
 - [ ] Inspect misclassifications (e.g. `calm` vs `neutral`, `fearful` vs `surprised`)

@@ -2,6 +2,7 @@
 
 [![Open Phase 1 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rajvi0208/voice-emotion-recognition/blob/main/notebooks/01_eda_colab.ipynb)
 [![Open Phase 2 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rajvi0208/voice-emotion-recognition/blob/main/notebooks/02_baseline_colab.ipynb)
+[![Open Phase 3 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rajvi0208/voice-emotion-recognition/blob/main/notebooks/03_crnn_colab.ipynb)
 
 Speech emotion classification from audio recordings using acoustic feature extraction and deep learning in PyTorch.
 
@@ -36,14 +37,20 @@ voice_emotion_recognition/
 ├── models/              # Saved weights and metrics (ignored in git)
 ├── notebooks/
 │   ├── 01_eda_colab.ipynb
-│   └── 02_baseline_colab.ipynb
+│   ├── 02_baseline_colab.ipynb
+│   └── 03_crnn_colab.ipynb
 ├── src/
 │   ├── dataset.py       # RAVDESS filename parser and actor-based splits
 │   ├── preprocess.py    # Resampling, trimming, MFCC and Mel-spectrogram extraction
-│   └── baseline.py      # Logistic Regression, SVM (RBF), and Random Forest
+│   ├── augment.py       # Waveform noise/shift/gain and SpecAugment masks
+│   ├── baseline.py      # Logistic Regression, SVM (RBF), and Random Forest
+│   ├── train.py         # PyTorch Dataset, training loop, early stopping, checkpointing
+│   └── models/
+│       └── crnn.py      # 2D CNN + BiLSTM + temporal attention classifier
 └── tests/
     ├── test_dataset.py
-    └── test_preprocess.py
+    ├── test_preprocess.py
+    └── test_augment.py
 ```
 
 ## Running the Project
