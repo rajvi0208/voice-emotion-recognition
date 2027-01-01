@@ -46,6 +46,9 @@ class TestPreprocessHelpers(unittest.TestCase):
         np.testing.assert_allclose(norm_silent, silent)
         self.assertFalse(np.isnan(norm_silent).any())
 
+        empty = np.array([], dtype=np.float32)
+        self.assertEqual(normalize_waveform(empty).size, 0)
+
     def test_default_target_samples_is_three_seconds_at_16khz(self) -> None:
         self.assertEqual(DEFAULT_TARGET_SAMPLES, 48000)
 

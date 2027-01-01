@@ -39,9 +39,11 @@ Random train/test splits leak speaker identity (same voice appearing in both spl
 - [ ] Run Phase 3 on Colab T4 GPU and compare test Macro-F1 against the Phase 2 baseline
 
 ### Phase 4: Error Analysis, Tests & Transfer Learning
-- [ ] Inspect misclassifications (e.g. `calm` vs `neutral`, `fearful` vs `surprised`)
-- [ ] Fine-tune `facebook/wav2vec2-base` as a transfer-learning comparison
-- [ ] Add unit tests for preprocessing edge cases and model forward/inference shapes
+- [x] Implement error analysis helpers (confused pairs, intensity/actor breakdown, benchmark loader) (`src/evaluate.py`)
+- [x] Add Wav2Vec2-base fine-tuning pipeline and Colab evaluation notebook (`src/transfer.py`, `notebooks/04_eval_wav2vec2_colab.ipynb`)
+- [x] Add checkpoint inference helper for downstream app integration (`src/infer.py`)
+- [x] Add unit tests for error analysis and preprocessing edge cases (`tests/test_evaluate.py`, `tests/test_preprocess.py`)
+- [ ] Run Phase 4 on Colab T4 GPU and record final benchmark numbers
 
 ### Phase 5: Demo App
 - [ ] Build a Streamlit app (`app/streamlit_app.py`) for uploading or recording `.wav` files
